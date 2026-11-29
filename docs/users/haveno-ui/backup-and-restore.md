@@ -57,7 +57,7 @@ There's no way to import this data back into Haveno, but it can be useful to hav
 
 ### 6. Export transaction history
 
-In `Funds` -> `Transactions` you'll find an `Export to CSV` button to export your trade history.
+In `Wallet` -> `Transactions` you'll find an `Export to CSV` button to export your trade history.
 There's no way to import this data back into Haveno, but it can be useful to have a copy of this data for yourself for record-keeping, analysis, etc.
 
 ## Restore Haveno data

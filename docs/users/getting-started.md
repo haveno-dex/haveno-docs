@@ -113,8 +113,8 @@ To create or take offers, you may either:
 
 To fund your Haveno wallet:
 
-1. Go to the **Funds** tab.
-2. Select the **Receive funds** sub-tab.
+1. Go to the **Wallet** tab.
+2. Select the **Receive** sub-tab.
 3. Choose a subaddress.
 4. Copy the subaddress or scan the QR code to send XMR from an external wallet.
 
@@ -211,11 +211,11 @@ You can withdraw funds from your Haveno wallet at any time.
 
 To withdraw funds:
 
-1. Go to the **Funds** tab.
-2. Select the **Send funds** sub-tab.
+1. Go to the **Wallet** tab.
+2. Select the **Send** sub-tab.
 3. Enter a XMR address to withdraw funds to.
 4. Enter the amount of XMR to send.
-5. Click the **Withdraw selected** button.
+5. Click the **Send** button.
 6. Confirm the transaction details to complete the withdraw.
 
 ## Account signing
