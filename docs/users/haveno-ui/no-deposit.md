@@ -17,7 +17,7 @@ For newbies who want to buy their first XMR and do not yet have XMR for security
 ![Image](../../resources/img/haveno-ui/no-deposit/confirm_making_offer.jpg)
 ![Image](../../resources/img/haveno-ui/no-deposit/confirm_publish_offer.jpg)
 
-- Go in `Portfolio` > `MY OPEN OFFERS`, click on details of your Offer ID to get your offer passphrase for sharing it to your buyer
+- Go in `Trades` > `MY OPEN OFFERS`, click on details of your Offer ID to get your offer passphrase for sharing it to your buyer
 ![Image](../../resources/img/haveno-ui/no-deposit/open_offers.jpg)
 ![Image](../../resources/img/haveno-ui/no-deposit/offer_details.jpg)
 

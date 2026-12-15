@@ -52,7 +52,7 @@ If you want to carry over a particular onion address (and keep your local reputa
 
 ### 5. Export trade history
 
-In `Portfolio` -> `History` you'll find an `Export to CSV` button to export your trade history.
+In `Trades` -> `History` you'll find an `Export to CSV` button to export your trade history.
 There's no way to import this data back into Haveno, but it can be useful to have a copy of this data for yourself for record-keeping, analysis, etc.
 
 ### 6. Export transaction history

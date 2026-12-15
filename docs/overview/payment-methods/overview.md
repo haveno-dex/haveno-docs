@@ -116,4 +116,4 @@ Haveno also supports a variety of cryptocurrencies for buying and selling Monero
 | Cryptocurrencies | 1 Day | 528.00 XMR |
 | Cryptocurrencies Instant | 1 Hour | 528.00 XMR |
 
-- Cryptocurrencies Instant trades go by fast! Please remember to disable Instant offers in `Portfolio` > `My Open Offers` if you might not be around to settle an Instant trade.
+- Cryptocurrencies Instant trades go by fast! Please remember to disable Instant offers in `Trades` > `My Open Offers` if you might not be around to settle an Instant trade.
