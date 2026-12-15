@@ -32,7 +32,7 @@ You could also create multiple clones of the same currency offers, provided you 
 
 ### How do I clone an offer?
 
-There are two ways to clone an offer. Go to `PORTFOLIO` -> `MY OPEN OFFERS`:
+There are two ways to clone an offer. Go to `TRADES` -> `MY OPEN OFFERS`:
 
 * Right-click the offer and click 'Clone offer with shared funds'.
 * Press the square clone icon on the right of the offer.
