@@ -55,10 +55,11 @@ Step by step [hardened Tor setup](./hardened-tor.md) with a static onion service
 
     - Reload Tor config to create the HiddenService with: `sudo systemctl reload tor`
     - Get *Your_HiddenService_address*: `sudo cat /var/lib/tor/haveno_service/hostname`
+    - Copy the HiddenService key to a file your user can read: `sudo install -o $USER -m 600 /var/lib/tor/haveno_service/hs_ed25519_secret_key $HOME/haveno_service_key`
 
-    **2. Start Haveno with your HiddenService address**
+    **2. Start Haveno with your HiddenService address and key file**
 
-    `/opt/haveno/bin/Haveno --hiddenServiceAddress=Your_HiddenService_address.onion [--nodePort=9999]`
+    `/opt/haveno/bin/Haveno --hiddenServiceAddress=Your_HiddenService_address.onion --hiddenServiceKeyFile=$HOME/haveno_service_key [--nodePort=9999]`
 
 === "Windows"
 
@@ -175,13 +176,13 @@ Step by step [hardened Tor setup](./hardened-tor.md) with a static onion service
     8. Keep this window open. Once the terminal logs `Bootstrapped 100% (done)`, your service is live online.
     9. Copy your static onion address by opening `C:\TorData\haveno_onion_service\hostname`.
     10. Right click the Haveno shortcut on your desktop and select **Properties**.
-    11. Add a startup flag to **Target** with your onion address:
+    11. Add startup flags to **Target** with your onion address and key file:
         ```
-        --hiddenServiceAddress=your_onion_address.onion [--nodePort=9999]
+        --hiddenServiceAddress=your_onion_address.onion --hiddenServiceKeyFile=C:\TorData\haveno_onion_service\hs_ed25519_secret_key [--nodePort=9999]
         ```
         For example:
         ```
-        C:\Users\YourUsername\AppData\Local\Haveno\Haveno.exe --hiddenServiceAddress=wkisvdobtloqx5grm25o7vr6rjkhbs5qbqoqkw3tzqusr3ppi6wvceid.onion
+        C:\Users\YourUsername\AppData\Local\Haveno\Haveno.exe --hiddenServiceAddress=wkisvdobtloqx5grm25o7vr6rjkhbs5qbqoqkw3tzqusr3ppi6wvceid.onion --hiddenServiceKeyFile=C:\TorData\haveno_onion_service\hs_ed25519_secret_key
         ```
     12. Double click the Haveno shortcut to open the application bound to your onion service.
 
@@ -223,6 +224,8 @@ Step by step [hardened Tor setup](./hardened-tor.md) with a static onion service
     Alternatively, there's even a GUI button for: `Reload Tor`
     - Get *Your_HiddenService_address* with: `sudo cat /var/lib/tor/haveno_service/hostname`
     - **Copy it for your Whonix-Workstation.**
+    - Get the HiddenService key as text with: `sudo base64 /var/lib/tor/haveno_service/hs_ed25519_secret_key`
+    - **Copy both lines for your Whonix-Workstation too, and keep them secret.**
 
     Whonix-Gateway is ready, switch to Whonix-Workstation.
 
@@ -256,8 +259,11 @@ Step by step [hardened Tor setup](./hardened-tor.md) with a static onion service
     There is an installation guide in the Whonix Wiki for a Haveno main network:
     [Downloading_&_Installing_RetoSwap](https://www.whonix.org/wiki/RetoSwap#Downloading_&_Installing_RetoSwap)
 
+    Save the HiddenService key to a file: run the command below, paste the two lines copied from Whonix-Gateway, then press Enter and Ctrl+D:<br>
+    `(umask 077; base64 -d > /home/user/haveno_service_key)`
+
     Haveno Launcher should be in `Applications` -> `Internet` You must edit it to:<br>
-    `/opt/haveno/bin/Haveno --hiddenServiceAddress=Your_HiddenService_address.onion [--nodePort=9999]`
+    `/opt/haveno/bin/Haveno --hiddenServiceAddress=Your_HiddenService_address.onion --hiddenServiceKeyFile=/home/user/haveno_service_key [--nodePort=9999]`
 
     ??? info "Reminder"
         **Your_HiddenService_address** is the saved output from Whonix-Gateway<br>
