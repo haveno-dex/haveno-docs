@@ -50,7 +50,7 @@ If your control port requires authentication, or Tor runs on another host, set t
 
 ## Connect using a static Tor instance
 
-Haveno can bind directly to a static onion service running on your system, using the startup flag `--hiddenServiceAddress=your_onion_address.onion [--nodePort=9999]`.
+Haveno can bind directly to a static onion service running on your system, using the startup flags `--hiddenServiceAddress=your_onion_address.onion --hiddenServiceKeyFile=/path/to/hs_ed25519_secret_key [--nodePort=9999]`.
 
 This mode allows advanced features in your external `torrc` file and is the required configuration for [Whonix and Qubes OS users](./operating-systems.md). See the [Hardened Tor](./hardened-tor.md) guide for extended configuration options.
 

@@ -1,6 +1,6 @@
 # Hardened Tor Setup
 
-Haveno can bind directly to a static onion service running on your system using the startup flag `--hiddenServiceAddress=your_onion_address.onion [--nodePort=9999]`.
+Haveno can bind directly to a static onion service running on your system using the startup flags `--hiddenServiceAddress=your_onion_address.onion --hiddenServiceKeyFile=/path/to/hs_ed25519_secret_key [--nodePort=9999]`.
 
 This mode allows advanced features to be used in your `torrc` configuration file and is preferred for users who require DDoS hardening, utilize Whonix or Qubes OS, or prefer managing Tor as a system service.
 
@@ -131,6 +131,10 @@ Restart `tor` to apply your changes.
 
 ## Start Haveno
 
-Start haveno with `--hiddenServiceAddress=your_address.onion [--nodePort=9999]` to bind directly to the static onion service.
+Start haveno with `--hiddenServiceAddress=your_address.onion --hiddenServiceKeyFile=/path/to/hs_ed25519_secret_key [--nodePort=9999]` to bind directly to the static onion service.
+
+`--hiddenServiceKeyFile` is required. It is the file `hs_ed25519_secret_key` in your `HiddenServiceDir`. Haveno uses this key to prove its onion address to peers, and does not start if the key does not match the address.
+
+The user who runs Haveno must be able to read the file. If only `tor` can read it, or `tor` runs on another machine, copy it first. For example on Linux: `sudo install -o $USER -m 600 /var/lib/tor/haveno_service/hs_ed25519_secret_key $HOME/haveno_service_key`.
 
 Outbound connections go through the SOCKS port of your `tor`, port 9050 on `127.0.0.1` by default. If `tor` uses a different `SocksPort`, also pass `--torControlPort` and any authentication flags (see [Connect via control port](./tor-overview.md#connect-via-control-port)) so Haveno reads the SOCKS port from `tor`. If there are several `SocksPort` lines, the first one is used and must be a TCP port.
